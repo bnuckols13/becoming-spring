@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Becoming & Spring - Expressive Arts Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --spring-green: #6BCB77;
+            --deep-green: #2D6A4F;
+            --blossom-pink: #F2B5D4;
+            --soft-peach: #FFDAB9;
+            --lavender: #C3AED6;
+            --sky-blue: #87CEEB;
+            --warm-yellow: #F4D35E;
+            --rich-earth: #8B6F47;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --cream: #FFFDF7;
+            --gradient-spring: linear-gradient(135deg, #6BCB77 0%, #87CEEB 100%);
+            --gradient-bloom: linear-gradient(135deg, #F2B5D4 0%, #C3AED6 100%);
+            --gradient-dawn: linear-gradient(135deg, #F4D35E 0%, #FFDAB9 100%);
+            --gradient-earth: linear-gradient(135deg, #8B6F47 0%, #6BCB77 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #6BCB7710 0%, #87CEEB10 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.2;
+            animation: float 25s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle1 {
+            width: 400px;
+            height: 400px;
+            background: var(--spring-green);
+            top: -150px;
+            right: -150px;
+        }
+
+        .bg-circle2 {
+            width: 350px;
+            height: 350px;
+            background: var(--blossom-pink);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -8s;
+        }
+
+        .bg-circle3 {
+            width: 300px;
+            height: 300px;
+            background: var(--lavender);
+            top: 40%;
+            right: 15%;
+            animation-delay: -15s;
+        }
+
+        .bg-circle4 {
+            width: 250px;
+            height: 250px;
+            background: var(--warm-yellow);
+            top: 20%;
+            left: -80px;
+            animation-delay: -20s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.15); }
+            66% { transform: translate(-30px, 30px) scale(0.85); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: var(--gradient-spring);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--deep-green);
+            font-size: 1.2rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-spring);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-spring);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.08) 0%, rgba(135, 206, 235, 0.08) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--spring-green);
+            text-align: center;
+        }
+
+        .quote-text {
+            color: var(--deep-green);
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-author {
+            color: var(--warm-gray);
+            font-size: 0.9rem;
+        }
+
+        .meditation-box {
+            background: linear-gradient(135deg, rgba(242, 181, 212, 0.1) 0%, rgba(195, 174, 214, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .meditation-box h3 {
+            color: var(--deep-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .meditation-box p {
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.06) 0%, rgba(135, 206, 235, 0.06) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(107, 203, 119, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .concept-card h3 {
+            color: var(--deep-green);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .concept-symbol {
+            font-size: 1.3rem;
+            margin-right: 0.5rem;
+        }
+
+        .concept-card p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Station Cards */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .station-card {
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.06) 0%, rgba(244, 211, 94, 0.06) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .station-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+            border-color: var(--spring-green);
+        }
+
+        .station-card.visited {
+            border-color: var(--spring-green);
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.12) 0%, rgba(244, 211, 94, 0.12) 100%);
+        }
+
+        .station-symbol {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .station-card h3 {
+            color: var(--deep-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .subtitle-text {
+            color: var(--warm-gray);
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        .station-description {
+            color: var(--slate);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Progress */
+        .progress-section {
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.08) 0%, rgba(135, 206, 235, 0.08) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .progress-section h3 {
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .progress-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .progress-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: white;
+            color: var(--slate);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(107, 203, 119, 0.2);
+        }
+
+        .progress-badge.completed {
+            background: var(--gradient-spring);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Integration */
+        .integration-box {
+            margin-bottom: 2rem;
+        }
+
+        .integration-box h3 {
+            color: var(--deep-green);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .integration-box textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid rgba(107, 203, 119, 0.2);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.7;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            background: var(--cream);
+        }
+
+        .integration-box textarea:focus {
+            outline: none;
+            border-color: var(--spring-green);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: var(--gradient-spring);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(107, 203, 119, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 203, 119, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--slate);
+            border: 2px solid rgba(107, 203, 119, 0.3);
+            box-shadow: none;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--spring-green);
+            box-shadow: 0 4px 15px rgba(107, 203, 119, 0.15);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-spring);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--warm-gray);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(0,0,0,0.05);
+            color: var(--midnight);
+        }
+
+        .prompt-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .prompt-list li {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.06) 0%, rgba(244, 211, 94, 0.06) 100%);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            color: var(--slate);
+            line-height: 1.7;
+            border-left: 3px solid var(--spring-green);
+            transition: all 0.3s ease;
+        }
+
+        .prompt-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Reflection Result */
+        .reflection-result {
+            display: none;
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.08) 0%, rgba(135, 206, 235, 0.08) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .reflection-result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .reflection-result h4 {
+            color: var(--deep-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(242, 181, 212, 0.1) 0%, rgba(195, 174, 214, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--blossom-pink);
+        }
+
+        .info-box p {
+            color: var(--slate);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .modal-content { padding: 2rem; }
+            .nav-pills { flex-direction: column; align-items: stretch; }
+            .btn-secondary { margin-left: 0; margin-top: 1rem; }
+            .station-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+    <div class="bg-circle bg-circle4"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Becoming & Spring</h1>
+            <p class="subtitle">What Is Emerging in You That Has Been Waiting for Warmth?</p>
+        </div>
+
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">Opening</button>
+            <button class="nav-pill" onclick="showPage(1)">Understanding</button>
+            <button class="nav-pill" onclick="showPage(2)">Creative Stations</button>
+            <button class="nav-pill" onclick="showPage(3)">Integration</button>
+        </div>
+
+        <!-- PAGE 1: OPENING -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2>Welcome to Becoming & Spring</h2>
+
+                <div style="background: linear-gradient(135deg, rgba(107, 203, 119, 0.08) 0%, rgba(244, 211, 94, 0.08) 100%); padding: 2rem; border-radius: 16px; margin-bottom: 2rem; border-left: 4px solid var(--spring-green);">
+                    <h3 style="color: var(--deep-green); margin-bottom: 1rem; font-size: 1.4rem;">Process vs. Outcome: What Matters Here</h3>
+
+                    <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1rem;">
+                        <strong>In expressive arts, we prioritize PROCESS over PRODUCT.</strong> This means:
+                    </p>
+
+                    <ul style="color: var(--slate); line-height: 2; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                        <li><strong>Your creative work doesn't need to be "good."</strong> It needs to be honest. Spring doesn't bloom perfectly. It pushes through mud.</li>
+                        <li><strong>No one is grading your art.</strong> This is therapeutic exploration using creative mediums as a language for what words can't reach.</li>
+                        <li><strong>Messy is welcome.</strong> New growth is rarely tidy. Buds split bark. Shoots crack soil. Your becoming might be messy too.</li>
+                        <li><strong>The healing happens in the DOING, not in what you produce.</strong> The act of creating unlocks something in you&mdash;not the final product.</li>
+                    </ul>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem;">
+                        <p style="color: var(--deep-green); font-weight: 600; margin-bottom: 0.5rem;">Remember:</p>
+                        <p style="color: var(--slate); line-height: 1.7; margin: 0;">
+                            If you feel stuck or perfectionist&mdash;that's the winter voice. The part that says "wait until conditions are right."
+                            Spring doesn't wait for permission. It pushes through anyway. So can you.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <p class="quote-text">
+                        "And the day came when the risk to remain tight in a bud was more painful than the risk it took to blossom."
+                    </p>
+                    <p class="quote-author">&mdash; Anaïs Nin</p>
+                </div>
+
+                <div class="meditation-box">
+                    <h3>Opening Meditation: The Thaw</h3>
+
+                    <p><strong>Find a comfortable position.</strong> Close your eyes if that feels safe, or soften your gaze.</p>
+
+                    <p>Take three deep breaths. With each exhale, allow something to soften. Something that's been held tight all winter.</p>
+
+                    <p><strong>Imagine the ground beneath you...</strong> frozen, compacted, still. Now feel the first warmth. Something deep below the surface has been quietly preparing. Roots you couldn't see. Seeds you forgot you planted. Parts of yourself that went dormant&mdash;not dead, just waiting.</p>
+
+                    <p><strong>What is beginning to stir in you?</strong> Maybe it's a desire you shelved. A creative impulse you buried. A version of yourself you put on hold. A truth that got frozen mid-sentence. Feel it beginning to push upward&mdash;slowly, tentatively, but undeniably alive.</p>
+
+                    <p><strong>Spring doesn't ask permission to arrive.</strong> It doesn't wait until everything is perfect. It cracks through frozen ground with nothing but the urgency of its own becoming. What in you has that same urgency?</p>
+
+                    <p><strong>Set an intention:</strong> What would it mean to let something thaw today? To let something emerge that's been waiting for warmth? You don't have to force it. You just have to stop holding it down.</p>
+
+                    <p>When you're ready, gently return your awareness to this space. Bring whatever is stirring with you.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Remember:</strong> Becoming isn't a single dramatic transformation. It's a season. It's gradual. It's the slow accumulation of small acts of courage&mdash;each one a green shoot breaking through what seemed impenetrable. Today we honor that process.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: UNDERSTANDING -->
+        <div class="page" id="page1">
+            <div class="card">
+                <h2>Understanding Becoming & Spring</h2>
+
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Spring is nature's metaphor for becoming. Everything that blooms went through a period of darkness, dormancy,
+                    and invisible growth first. The same is true for us. Becoming isn't about arriving somewhere new&mdash;it's about
+                    allowing what was always inside you to finally emerge. The question isn't "Who should I become?" but
+                    "What has been becoming in me while I wasn't looking?"
+                </p>
+
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127793;</span> The Seed</h3>
+                        <p>Every becoming starts with something planted&mdash;sometimes deliberately, sometimes by accident, sometimes by
+                        pain. A desire. A wound that healed into wisdom. A dream that got buried but never died. What seeds
+                        have been waiting in your soil?</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#10052;</span> The Winter</h3>
+                        <p>Dormancy isn't failure. Winter is when roots deepen invisibly. The parts of your life that felt
+                        frozen or stuck may have been essential preparation. What did your winter teach you? What grew stronger
+                        in the dark?</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127800;</span> The Thaw</h3>
+                        <p>The moment when something shifts&mdash;when the frozen ground cracks and green pushes through. It's
+                        uncomfortable. It's vulnerable. The bud has to break open to bloom. What in you is ready to crack open?</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#9728;</span> The Becoming</h3>
+                        <p>Spring doesn't arrive all at once. It's a gradual unfolding&mdash;one brave crocus, then another, then a rush.
+                        Becoming is the same. You don't wake up transformed. You show up, one day at a time, a little more yourself
+                        each morning.</p>
+                    </div>
+                </div>
+
+                <div class="meditation-box">
+                    <h3>Why This Matters for Healing</h3>
+                    <p>Many of us are caught between who we've been and who we're becoming. We carry winter identities&mdash;roles,
+                    stories, and survival strategies that served us in the cold but no longer fit the warmth we're entering.</p>
+
+                    <p>Becoming asks us to grieve what we're leaving and welcome what we don't yet fully understand. That's
+                    terrifying. It means letting go of the known self&mdash;even if it was painful&mdash;for a self that doesn't
+                    fully exist yet.</p>
+
+                    <p><strong>Today's work:</strong> We're going to use creative expression to explore what's emerging, what
+                    needs to be shed, and what it feels like to be in the tender, vulnerable, magnificent space between
+                    winter and full bloom.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Key Concepts for Your Journey</h2>
+
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127807;</span> Shedding & Growth</h3>
+                        <p>Trees drop their leaves before they bloom. What are you shedding? Old beliefs, relationships,
+                        identities, habits? Shedding isn't loss&mdash;it's making room. You can't put on new clothes
+                        over old armor.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127804;</span> Tender New Growth</h3>
+                        <p>New shoots are fragile. The emerging parts of you need protection and tenderness, not criticism
+                        and pressure. What in your becoming is still tender? How can you shelter it while it strengthens?</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127782;</span> Growing Pains</h3>
+                        <p>Seeds crack to sprout. Buds split to bloom. Growth involves breaking open. If something in your life
+                        feels like it's falling apart, consider: is it falling apart, or is it breaking open? Is this destruction
+                        or emergence?</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">&#127774;</span> Radical Patience</h3>
+                        <p>You cannot rush spring. You cannot force a bud to open. Your becoming has its own timeline.
+                        Radical patience means trusting the process even when you can't see the progress.
+                        The roots are working. You are growing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: CREATIVE STATIONS -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>Seven Stations of Creative Becoming</h2>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Move between stations at your own pace. There's no right order, no requirement to visit all stations,
+                    and no "correct" way to engage. Let whatever is emerging in you choose where it wants to go.
+                    Trust the pull.
+                </p>
+
+                <div class="progress-section">
+                    <h3>Your Journey Progress</h3>
+                    <div class="progress-badges">
+                        <span class="progress-badge" data-station="visual">&#9661; Visual Arts</span>
+                        <span class="progress-badge" data-station="movement">&#8734; Movement</span>
+                        <span class="progress-badge" data-station="music">&#9835; Music</span>
+                        <span class="progress-badge" data-station="writing">&#8984; Writing</span>
+                        <span class="progress-badge" data-station="drama">&#9671; Drama</span>
+                        <span class="progress-badge" data-station="fashion">&#10022; Fashion</span>
+                        <span class="progress-badge" data-station="intuitive">&#8258; Open Intuitive</span>
+                    </div>
+                </div>
+
+                <div class="station-grid">
+                    <div class="station-card" onclick="openStation('visual')">
+                        <span class="station-symbol">&#9661;</span>
+                        <h3>Visual Arts</h3>
+                        <p class="subtitle-text">Collage &bull; Drawing &bull; Painting &bull; Mixed Media</p>
+                        <p class="station-description">
+                            Give your becoming a visible form. What does the version of you that's emerging look like?
+                            What colors belong to this new season?
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('movement')">
+                        <span class="station-symbol">&#8734;</span>
+                        <h3>Movement & Dance</h3>
+                        <p class="subtitle-text">Embodied Expression &bull; Somatic Exploration</p>
+                        <p class="station-description">
+                            Let your body tell the story of your becoming. Move the thaw. Dance the unfurling.
+                            Feel what wants to stretch after being curled up all winter.
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('music')">
+                        <span class="station-symbol">&#9835;</span>
+                        <h3>Music & Sound</h3>
+                        <p class="subtitle-text">Voice &bull; Rhythm &bull; Instruments &bull; Playlist</p>
+                        <p class="station-description">
+                            What does your becoming sound like? The crack of ice. The first birdsong.
+                            The hum of something waking up inside you.
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('writing')">
+                        <span class="station-symbol">&#8984;</span>
+                        <h3>Writing & Poetry</h3>
+                        <p class="subtitle-text">Letters &bull; Poetry &bull; Story &bull; Stream of Consciousness</p>
+                        <p class="station-description">
+                            Write to the person you're becoming. Write from the seed. Write the story of
+                            your thaw. Let the words push through like green shoots.
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('drama')">
+                        <span class="station-symbol">&#9671;</span>
+                        <h3>Drama & Performance</h3>
+                        <p class="subtitle-text">Role Play &bull; Embodiment &bull; Theater</p>
+                        <p class="station-description">
+                            Perform your becoming. Embody the person on the other side of this season.
+                            What does it feel like to step into a self that doesn't fully exist yet?
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('fashion')">
+                        <span class="station-symbol">&#10022;</span>
+                        <h3>Fashion & Adornment</h3>
+                        <p class="subtitle-text">Costume &bull; Accessories &bull; Body Art</p>
+                        <p class="station-description">
+                            How does the you-who-is-becoming want to be seen? What would you wear if you
+                            dressed for who you're growing into, not who you've been?
+                        </p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('intuitive')">
+                        <span class="station-symbol">&#8258;</span>
+                        <h3>Open Intuitive</h3>
+                        <p class="subtitle-text">Follow Your Creative Instinct</p>
+                        <p class="station-description">
+                            No structure. No prompts. Just you and whatever medium calls to you.
+                            Spring knows what it's doing. So does your creative impulse. Trust it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: INTEGRATION -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>Integration & Reflection</h2>
+
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Take time to reflect on what emerged during your creative exploration. What surprised you?
+                    What do you want to protect and nurture as it continues to grow?
+                </p>
+
+                <div class="integration-box">
+                    <h3>What is emerging in you that surprised you today?</h3>
+                    <textarea id="reflection1" placeholder="What pushed through that you didn't expect..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>What are you ready to shed to make room for your becoming?</h3>
+                    <textarea id="reflection2" placeholder="Old beliefs, identities, habits, relationships..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>What does your becoming need from you right now?</h3>
+                    <textarea id="reflection3" placeholder="Protection, patience, courage, tenderness..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>Write one sentence to the person you are becoming.</h3>
+                    <textarea id="reflection4" placeholder="Dear future me..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <button class="btn" onclick="generateSummary()">Generate Reflection Summary</button>
+                    <button class="btn btn-secondary" onclick="clearReflections()">Start Fresh</button>
+                </div>
+
+                <div id="summaryResult" class="reflection-result"></div>
+            </div>
+
+            <div class="card">
+                <h2>Closing Meditation: The Promise of Spring</h2>
+
+                <div class="meditation-box">
+                    <p>Place one hand on your heart. Feel the warmth of your own palm. You are the sun and the seed.</p>
+
+                    <p>Whatever emerged today&mdash;however small, however tentative&mdash;is real. It matters. A single green shoot
+                    is the beginning of a forest. You don't need to bloom all at once.</p>
+
+                    <p><strong>Remember:</strong></p>
+                    <ul style="color: var(--slate); line-height: 2; margin: 1rem 0;">
+                        <li>You are not behind. Your season is your own.</li>
+                        <li>Growth that happens slowly happens deeply.</li>
+                        <li>What's emerging in you has been preparing longer than you know.</li>
+                        <li>You don't need to be ready. You just need to be willing.</li>
+                    </ul>
+
+                    <p>The ground is thawing. The light is returning. Something in you knows exactly what to do with warmth.</p>
+
+                    <p>Take three deep breaths. With each inhale, draw in the warmth of this room, this community, this moment.
+                    With each exhale, release one thing that's been keeping you frozen.</p>
+
+                    <p><em>You are already becoming. You have been becoming your whole life. This is just the season you finally notice.</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATION MODAL -->
+    <div id="stationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStation()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const stationContent = {
+            visual: {
+                title: "&#9661; Visual Arts Station",
+                subtitle: "Making the Invisible Visible",
+                prompts: [
+                    "<strong>Before & Becoming:</strong> Create a split image. One side: your winter self&mdash;who you've been, what's been frozen, the dormant you. Other side: what's emerging. Don't plan it&mdash;let the colors and shapes choose themselves.",
+                    "<strong>Collage your becoming:</strong> Find or create images that represent what you're growing toward. Not who you 'should' be&mdash;who you're actually becoming. What images pull you? Trust that pull.",
+                    "<strong>Paint the thaw:</strong> Using watercolors or fluid media, paint the feeling of something frozen beginning to melt. Watch the colors bleed and run. Let go of control. That IS the thaw.",
+                    "<strong>Map your seeds:</strong> Draw or collage a garden map of everything that's been planted in you&mdash;by joy, by pain, by love, by loss. What's sprouting? What's still underground? What might never grow, and is that okay?",
+                    "<strong>Draw what you're shedding:</strong> Leaves fall so new ones can grow. Illustrate what you're letting go of this season. Then, if it feels right, physically tear it, fold it, or transform it into something new.",
+                    "<strong>Create a bloom:</strong> Make a flower&mdash;any medium. Let it represent your most tender, newest becoming. Make it as big or small as it actually feels inside you right now."
+                ]
+            },
+            movement: {
+                title: "&#8734; Movement & Dance Station",
+                subtitle: "The Body Knows How to Bloom",
+                prompts: [
+                    "<strong>Dance the seasons:</strong> Begin in winter&mdash;small, curled, still, cold. Slowly let spring enter your body. Feel warmth spreading. Uncurl. Stretch. Reach. Bloom. Take as long as you need.",
+                    "<strong>Move what's emerging:</strong> Close your eyes. Find the place in your body where your becoming lives. Let that body part lead the movement. Follow it without directing.",
+                    "<strong>Shake it off:</strong> Literally shake your whole body for 2 minutes. Shake off winter. Shake off stuckness. Shake off old identities. When you stop, stand still and notice what's left.",
+                    "<strong>Grow from the ground:</strong> Start lying on the floor. You are a seed. Feel the weight of earth. Now slowly, over several minutes, sprout. Push through. Reach for light. Become whatever plant your body wants to become.",
+                    "<strong>Dance the tension:</strong> Move between holding on and letting go. Grip and release. Curl and extend. This is the choreography of becoming&mdash;the push-pull of old and new.",
+                    "<strong>Walk your timeline:</strong> Walk slowly across the room. One end is your past self. The other is who you're becoming. Notice how your body changes as you move from one to the other. Where do you pause? Where do you speed up?"
+                ]
+            },
+            music: {
+                title: "&#9835; Music & Sound Station",
+                subtitle: "The Sound of Thawing",
+                prompts: [
+                    "<strong>Sound of your winter:</strong> Make the sound of your dormancy. It might be silence, a low hum, a held breath. Then slowly let it shift into the sound of waking up. What does your spring sound like?",
+                    "<strong>Playlist for your becoming:</strong> Choose 3-5 songs that capture this season of your life. Songs that feel like thawing, growing, breaking open, arriving. Build your spring soundtrack.",
+                    "<strong>Rhythm of emergence:</strong> Using whatever you have&mdash;hands, a table, an instrument&mdash;create a rhythm that starts slow and buried and gradually builds to something alive and present.",
+                    "<strong>Sing to your seed:</strong> If you could sing to the part of you that's still underground, still waiting, still afraid to emerge&mdash;what would you sing? It doesn't have to be a 'real' song. Just sound and intention.",
+                    "<strong>The sound of cracking open:</strong> Seeds crack. Ice breaks. Buds split. What does YOUR cracking open sound like? Make that sound. Repeat it until it feels true.",
+                    "<strong>Spring voice:</strong> How does the you-who-is-becoming want to use your voice? Louder? Softer? Singing? Laughing? Practice that voice right now. Let it surprise you."
+                ]
+            },
+            writing: {
+                title: "&#8984; Writing & Poetry Station",
+                subtitle: "Words as Seeds",
+                prompts: [
+                    "<strong>Letter to your future self:</strong> Write to the person you're becoming. Tell them what you're doing to prepare for their arrival. Tell them what you're afraid of. Tell them you're coming.",
+                    "<strong>Letter from your future self:</strong> Now let that future you write back. What do they want you to know? What can they see from where they stand that you can't see yet?",
+                    "<strong>Inventory of seeds:</strong> Make a list of everything that's been planted in you this past year&mdash;by joy, grief, love, failure, surprise. Not all seeds are pleasant. All seeds are real. Which ones are you watering?",
+                    "<strong>Poetry of emergence:</strong> Write a poem using only spring imagery&mdash;thaw, mud, shoot, bud, rain, root, sun, crack, bloom. Let the images do the emotional work.",
+                    "<strong>What I'm shedding / What I'm keeping:</strong> Two columns. Be specific. Be honest. Some things on the 'shedding' list might surprise you. Some things on the 'keeping' list might too.",
+                    "<strong>The story of your becoming:</strong> Write in third person: 'There was a person who spent a long time in winter...' Tell your story as a myth, a fairy tale, a nature documentary. Let the distance reveal something close."
+                ]
+            },
+            drama: {
+                title: "&#9671; Drama & Performance Station",
+                subtitle: "Rehearsing Your Becoming",
+                prompts: [
+                    "<strong>Meet your future self:</strong> Set up two chairs. Sit in one as your current self. Move to the other and become the person you're growing into. Have a conversation between them. What do they say to each other?",
+                    "<strong>Perform the thaw:</strong> Theatrically embody the transition from frozen to alive. Use your whole body, voice, and space. Make it dramatic. Make it real. Spring IS dramatic.",
+                    "<strong>Monologue from the seed:</strong> Speak as the part of you that's been underground. What has it been doing down there? What has it been preparing? What does it need from you to finally push through?",
+                    "<strong>Scene: The moment of breaking open:</strong> Perform the exact moment a seed cracks, a bud opens, ice breaks. What does that moment feel like from the inside? Slow it down. Live in it.",
+                    "<strong>Role play your becoming:</strong> For 3 minutes, BE the person you're becoming. Walk like them, talk like them, make decisions like them. How does the world look from their eyes?",
+                    "<strong>Dialogue between seasons:</strong> Winter and Spring argue over you. Winter says 'Stay safe, stay small, stay known.' Spring says 'Come out, grow, risk.' Perform both sides. Who wins?"
+                ]
+            },
+            fashion: {
+                title: "&#10022; Fashion & Adornment Station",
+                subtitle: "Wearing Your Becoming",
+                prompts: [
+                    "<strong>Dress for who you're becoming:</strong> If you could dress for the person you're growing into&mdash;not who you are today, but who you're becoming&mdash;what would you wear? Sketch it, describe it, or assemble it from what's available.",
+                    "<strong>Create a bloom accessory:</strong> Make something wearable that represents your emerging self. A flower crown, a bracelet, a painted symbol on your hand. Something you can carry with you.",
+                    "<strong>Shed a layer:</strong> Symbolically remove or alter a piece of clothing or accessory that represents your winter self. Roll up sleeves. Untie your hair. Remove your watch. What does it mean to shed?",
+                    "<strong>Colors of becoming:</strong> What colors represent where you're headed? Wear them, paint them on yourself, wrap yourself in fabric of that color. Let color be a preview of who you're becoming.",
+                    "<strong>Armor vs. Adornment:</strong> What have you been wearing for protection that you might not need anymore? What would you wear for joy instead? Sketch or create both.",
+                    "<strong>Your spring uniform:</strong> Design the outfit you'd wear every day during this season of becoming. Something that reminds you that you're in process, that growth is happening, that you're not done yet&mdash;and that's beautiful."
+                ]
+            },
+            intuitive: {
+                title: "&#8258; Open Intuitive Station",
+                subtitle: "Trust the Pull",
+                prompts: [
+                    "<strong>No rules.</strong> Your creative instinct knows what it needs. Follow it. Don't question it. Spring doesn't explain itself. Neither do you.",
+                    "<strong>Combine mediums:</strong> Mix visual art with movement. Write while you dance. Sing while you draw. Cross-pollinate. Spring doesn't stay in one lane.",
+                    "<strong>Create without knowing why:</strong> Start moving your hand, your body, your voice&mdash;and see what emerges. Don't plan. The seed doesn't plan the flower. It just grows.",
+                    "<strong>Follow the warmth:</strong> What creative urge feels warmest right now? Go there. That's your spring calling.",
+                    "<strong>Make a mess:</strong> Literally. Mud season is real. New growth is chaotic. Let your art be as messy as actual becoming.",
+                    "<strong>Gift something:</strong> Create something small and give it to someone in the room. Pollination. Your becoming doesn't happen in isolation. We bloom in community."
+                ]
+            }
+        };
+
+        let visitedStations = new Set();
+
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            pages.forEach((page, index) => page.classList.toggle('active', index === pageIndex));
+            pills.forEach((pill, index) => pill.classList.toggle('active', index === pageIndex));
+        }
+
+        function openStation(stationId) {
+            const content = stationContent[stationId];
+            const modal = document.getElementById('stationModal');
+            const modalBody = document.getElementById('modalBody');
+
+            visitedStations.add(stationId);
+            updateProgress(stationId);
+
+            let promptsHtml = '<ul class="prompt-list">';
+            content.prompts.forEach(prompt => {
+                promptsHtml += `<li>${prompt}</li>`;
+            });
+            promptsHtml += '</ul>';
+
+            modalBody.innerHTML = `
+                <h2>${content.title}</h2>
+                <p style="color: var(--warm-gray); font-style: italic; margin-bottom: 2rem;">${content.subtitle}</p>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Choose one or more prompts to explore. There's no requirement to do all of them.
+                    Let whatever is emerging in you choose.
+                </p>
+                ${promptsHtml}
+                <div class="info-box" style="margin-top: 2rem;">
+                    <p><strong>Remember:</strong> This is process, not product. Your creative expression doesn't have
+                    to be "good." It just has to be alive. Let it be raw, tender, messy, real.</p>
+                </div>
+            `;
+
+            modal.classList.add('show');
+        }
+
+        function closeStation() {
+            document.getElementById('stationModal').classList.remove('show');
+        }
+
+        function updateProgress(stationId) {
+            const badge = document.querySelector(`[data-station="${stationId}"]`);
+            if (badge) badge.classList.add('completed');
+
+            const cards = document.querySelectorAll('.station-card');
+            cards.forEach(card => {
+                if (card.getAttribute('onclick').includes(stationId)) {
+                    card.classList.add('visited');
+                }
+            });
+        }
+
+        function generateSummary() {
+            const r1 = document.getElementById('reflection1').value;
+            const r2 = document.getElementById('reflection2').value;
+            const r3 = document.getElementById('reflection3').value;
+            const r4 = document.getElementById('reflection4').value;
+
+            if (!r1 && !r2 && !r3 && !r4) {
+                alert('Please respond to at least one reflection prompt to generate a summary.');
+                return;
+            }
+
+            const summaryDiv = document.getElementById('summaryResult');
+            const stationsVisited = visitedStations.size;
+
+            let html = `
+                <h4>Your Becoming & Spring Journey</h4>
+                <p><strong>Stations explored:</strong> You visited ${stationsVisited} creative station${stationsVisited !== 1 ? 's' : ''} today.</p>
+            `;
+
+            if (r1) html += `
+                <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                    <h4 style="color: var(--deep-green); margin-bottom: 0.5rem;">What Emerged</h4>
+                    <p>${r1}</p>
+                </div>`;
+
+            if (r2) html += `
+                <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                    <h4 style="color: var(--deep-green); margin-bottom: 0.5rem;">What You're Shedding</h4>
+                    <p>${r2}</p>
+                </div>`;
+
+            if (r3) html += `
+                <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                    <h4 style="color: var(--deep-green); margin-bottom: 0.5rem;">What Your Becoming Needs</h4>
+                    <p>${r3}</p>
+                </div>`;
+
+            if (r4) html += `
+                <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                    <h4 style="color: var(--deep-green); margin-bottom: 0.5rem;">To the Person You're Becoming</h4>
+                    <p>${r4}</p>
+                </div>`;
+
+            html += `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(107, 203, 119, 0.1) 0%, rgba(135, 206, 235, 0.1) 100%); border-radius: 12px;">
+                    <p style="color: var(--deep-green); font-weight: 600; margin-bottom: 1rem;">Carry This With You:</p>
+                    <p style="color: var(--slate);">
+                        You are not behind. Your season is your own. What emerged today&mdash;however small, however
+                        tentative&mdash;is real and alive. A single green shoot is the beginning of a forest. You don't need
+                        to bloom all at once. You just need to keep showing up for the thaw. The ground is warm. The light
+                        is returning. Something in you knows exactly what to do with spring.
+                    </p>
+                </div>
+            `;
+
+            summaryDiv.innerHTML = html;
+            summaryDiv.classList.add('show');
+            summaryDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearReflections() {
+            if (confirm('This will clear all your reflections. Are you sure?')) {
+                document.querySelectorAll('textarea').forEach(t => t.value = '');
+                document.getElementById('summaryResult').classList.remove('show');
+            }
+        }
+
+        document.getElementById('stationModal').addEventListener('click', function(e) {
+            if (e.target === this) closeStation();
+        });
+
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.station-card').forEach((card, index) => {
+                card.style.animation = `fadeIn 0.6s ease ${index * 0.1}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
